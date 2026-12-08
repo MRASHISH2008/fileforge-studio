@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileForge Studio — All-in-One PDF, Image &amp; Office Tools</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button id="brand-home" class="brand" type="button" aria-label="FileForge Home">
+        <span class="brand-mark">FF</span>
+        <span class="brand-text">
+          <strong>FileForge</strong>
+          <small>All-in-One File Studio</small>
+        </span>
+      </button>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="tool-search"
+          type="search"
+          placeholder="Search 41 tools (merge, redact, sign, compare, ppt, enlarge...)"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" title="Toggle Dark/Light Theme">
+          Theme
+        </button>
+        <div class="topbar-badge">
+          <span class="dot"></span>
+          <span>Local &amp; Private</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- CATALOG VIEW -->
+    <section id="catalog-view">
+      <div class="hero">
+        <h1>Every PDF, Image &amp; Office tool in one place.</h1>
+        <p>
+          Merge, split, compress, convert Word &amp; Excel, resize or enlarge images up to 4&times;,
+          strip EXIF metadata, and generate QR codes — running locally on your machine with zero limits.
+        </p>
+      </div>
+
+      <nav id="category-tabs" class="category-tabs" aria-label="Tool categories"></nav>
+
+      <div id="tools-grid" class="tools-grid"></div>
+      <div id="empty-search" class="empty-state hidden">
+        No matching tools found. Try searching for <strong>pdf</strong>, <strong>image</strong>,
+        <strong>enlarge</strong>, <strong>word</strong>, or <strong>excel</strong>.
+      </div>
+    </section>
+
+    <!-- WORKSPACE VIEW -->
+    <section id="workspace-view" class="workspace hidden">
+      <div class="workspace-header">
+        <button id="back-to-catalog" class="btn btn-ghost" type="button">
+          &larr; All Tools
+        </button>
+        <div id="workspace-title-block" class="workspace-title-block"></div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="workspace-left">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload files">
+            <input id="file-input" type="file" hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <h3 id="dropzone-heading">Drop your files here</h3>
+            <p id="dropzone-sub">or click to browse from your computer</p>
+            <span id="dropzone-accept" class="accept-pill"></span>
+          </div>
+
+          <div id="file-queue-card" class="card hidden">
+            <div class="card-head">
+              <h4>Selected Files (<span id="file-count">0</span>)</h4>
+              <button id="clear-files" class="btn-link" type="button">Clear all</button>
+            </div>
+            <ul id="file-list" class="file-list"></ul>
+          </div>
+
+          <div id="no-upload-banner" class="card info-card hidden">
+            <h4>Ready when you are</h4>
+            <p>This tool works directly from the settings on the right — no file upload needed.</p>
+          </div>
+        </div>
+
+        <aside class="workspace-right">
+          <div class="card options-card">
+            <h4>Tool Settings</h4>
+            <form id="options-form" class="options-form"></form>
+
+            <div id="error-box" class="alert alert-error hidden"></div>
+
+            <button id="run-btn" class="btn btn-primary btn-lg" type="button">
+              <span id="run-btn-label">Process Files</span>
+            </button>
+          </div>
+
+          <div id="result-card" class="card result-card hidden">
+            <div class="result-badge">Ready</div>
+            <h4 id="result-filename">output.pdf</h4>
+            <div id="result-stats" class="result-stats"></div>
+            <div id="result-preview" class="result-preview hidden"></div>
+            <a id="result-download" class="btn btn-success btn-lg" download>
+              Download Result
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>FileForge Studio &mdash; Runs locally via FastAPI, PyMuPDF, Pillow, python-docx &amp; openpyxl</span>
+      <span id="footer-count"></span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
